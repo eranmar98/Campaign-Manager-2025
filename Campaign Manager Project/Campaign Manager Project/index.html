@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign Manager - Login</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-wrapper">
+        <!-- Header -->
+        <div class="login-header">
+          <h1 class="login-title">🎯 Campaign Manager</h1>
+          <p class="login-subtitle">
+            Manage your advertising campaigns with ease
+          </p>
+        </div>
+
+        <!-- Login Form Container -->
+        <div id="loginContainer" class="form-container">
+          <div class="card">
+            <h2 class="form-title">Welcome Back</h2>
+            <p class="form-description">Sign in to your account to continue</p>
+
+            <!-- Error Messages -->
+            <div
+              id="loginErrors"
+              class="alert alert-error"
+              style="display: none"
+            ></div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+              <div class="form-group">
+                <label for="loginUsername" class="form-label">Username</label>
+                <input
+                  type="text"
+                  id="loginUsername"
+                  name="username"
+                  class="form-control"
+                  placeholder="Enter your username"
+                  required
+                  autocomplete="username"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="loginPassword" class="form-label">Password</label>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  name="password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  required
+                  autocomplete="current-password"
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                Sign In
+              </button>
+            </form>
+
+            <!-- Toggle to Signup -->
+            <div class="form-toggle">
+              <p>
+                Don't have an account?
+                <a href="#" id="toggleSignup" class="toggle-link"
+                  >Create one here</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signup Form Container -->
+        <div id="signupContainer" class="form-container" style="display: none">
+          <div class="card">
+            <h2 class="form-title">Create Account</h2>
+            <p class="form-description">
+              Join us to start managing your campaigns
+            </p>
+
+            <!-- Error Messages -->
+            <div
+              id="signupErrors"
+              class="alert alert-error"
+              style="display: none"
+            ></div>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form">
+              <div class="form-group">
+                <label for="signupUsername" class="form-label">Username</label>
+                <input
+                  type="text"
+                  id="signupUsername"
+                  name="username"
+                  class="form-control"
+                  placeholder="Choose a username"
+                  required
+                  autocomplete="username"
+                />
+                <small class="form-help"
+                  >3-20 characters, letters, numbers, and underscores
+                  only</small
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="signupPassword" class="form-label">Password</label>
+                <input
+                  type="password"
+                  id="signupPassword"
+                  name="password"
+                  class="form-control"
+                  placeholder="Create a password"
+                  required
+                  autocomplete="new-password"
+                />
+                <small class="form-help"
+                  >At least 6 characters with letters and numbers</small
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword" class="form-label"
+                  >Confirm Password</label
+                >
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  class="form-control"
+                  placeholder="Confirm your password"
+                  required
+                  autocomplete="new-password"
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                Create Account
+              </button>
+            </form>
+
+            <!-- Toggle to Login -->
+            <div class="form-toggle">
+              <p>
+                Already have an account?
+                <a href="#" id="toggleLogin" class="toggle-link"
+                  >Sign in here</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo Information -->
+        <div class="demo-info">
+          <div class="card">
+            <h3>Demo Account</h3>
+            <p>For testing purposes, you can use:</p>
+            <div class="demo-credentials">
+              <strong>Username:</strong> admin<br />
+              <strong>Password:</strong> admin123
+            </div>
+            <p>
+              <small
+                >This is a client-side application using Local Storage for data
+                persistence.</small
+              >
+            </p>
+          </div>
+        </div>
+
+        <!-- Features Preview -->
+        <div class="features-preview">
+          <h3>What you can do with Campaign Manager:</h3>
+          <div class="features-grid">
+            <div class="feature-item">
+              <span class="feature-icon">🎨</span>
+              <h4>Banner Design</h4>
+              <p>
+                Create square and vertical banners with customizable templates
+              </p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">📧</span>
+              <h4>Email Templates</h4>
+              <p>Design responsive email campaigns with professional layouts</p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">🌐</span>
+              <h4>Landing Pages</h4>
+              <p>Build conversion-focused landing pages with lead forms</p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">📊</span>
+              <h4>Campaign Management</h4>
+              <p>
+                Organize and track all your marketing materials in one place
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="login-footer">
+          <p>
+            &copy; 2024 Campaign Manager. Built with HTML, CSS, and JavaScript.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/utils/storage.js"></script>
+    <script src="js/utils/validation.js"></script>
+    <script src="js/auth.js"></script>
+
+    <!-- Initialize Authentication -->
+    <script>
+      // Initialize authentication when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initialize login form handlers
+        authManager.initLoginForm();
+      });
+    </script>
+  </body>
+</html>

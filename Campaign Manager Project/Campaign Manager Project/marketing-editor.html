@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign Manager - Email Template Editor</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/marketing-editor.css" />
+  </head>
+  <body>
+    <!-- Navigation will be inserted here by JavaScript -->
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Editor Header -->
+        <section class="editor-header">
+          <div class="header-content">
+            <h1>📧 Email Template Editor</h1>
+            <p>Create responsive email templates with 650px width</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="loadEmailBtn">📂 Load</button>
+            <button class="btn btn-success" id="saveEmailBtn">💾 Save</button>
+            <button class="btn btn-primary" id="exportEmailBtn">
+              📤 Export HTML
+            </button>
+            <button class="btn btn-info" id="previewEmailBtn">
+              👁️ Preview
+            </button>
+          </div>
+        </section>
+
+        <!-- Email Editor Layout -->
+        <div class="editor-layout">
+          <!-- Left Sidebar - Controls -->
+          <aside class="editor-sidebar">
+            <!-- Template Selection -->
+            <div class="control-section">
+              <h3 class="section-title">Email Templates</h3>
+              <div class="template-grid" id="emailTemplateGrid">
+                <!-- Templates will be populated by JavaScript -->
+              </div>
+            </div>
+
+            <!-- Header Section -->
+            <div class="control-section">
+              <h3 class="section-title">Header</h3>
+              <div class="form-group">
+                <label for="headerTitle" class="form-label">Title</label>
+                <input
+                  type="text"
+                  id="headerTitle"
+                  class="form-control"
+                  placeholder="Email title"
+                  value="Your Newsletter Title"
+                />
+              </div>
+              <div class="form-group">
+                <label for="headerSubtitle" class="form-label">Subtitle</label>
+                <input
+                  type="text"
+                  id="headerSubtitle"
+                  class="form-control"
+                  placeholder="Email subtitle"
+                  value="Monthly insights and updates"
+                />
+              </div>
+            </div>
+
+            <!-- Content Sections -->
+            <div class="control-section">
+              <h3 class="section-title">Content Sections</h3>
+              <div class="sections-container" id="sectionsContainer">
+                <!-- Dynamic sections will be added here -->
+              </div>
+              <button class="btn btn-secondary btn-sm" id="addSectionBtn">
+                ➕ Add Section
+              </button>
+            </div>
+
+            <!-- Footer Section -->
+            <div class="control-section">
+              <h3 class="section-title">Footer</h3>
+              <div class="form-group">
+                <label for="footerContent" class="form-label"
+                  >Copyright Text</label
+                >
+                <input
+                  type="text"
+                  id="footerContent"
+                  class="form-control"
+                  placeholder="© 2024 Your Company"
+                  value="© 2024 Your Company Name. All rights reserved."
+                />
+              </div>
+              <div class="form-group">
+                <label for="footerAddress" class="form-label">Address</label>
+                <input
+                  type="text"
+                  id="footerAddress"
+                  class="form-control"
+                  placeholder="Company address"
+                  value="123 Business Street, City, State 12345"
+                />
+              </div>
+              <div class="form-group">
+                <label for="footerUnsubscribe" class="form-label"
+                  >Unsubscribe Text</label
+                >
+                <input
+                  type="text"
+                  id="footerUnsubscribe"
+                  class="form-control"
+                  placeholder="Unsubscribe text"
+                  value="If you no longer wish to receive these emails, you can unsubscribe here."
+                />
+              </div>
+            </div>
+
+            <!-- Style Controls -->
+            <div class="control-section">
+              <h3 class="section-title">Email Styling</h3>
+
+              <div class="form-group">
+                <label for="emailFontFamily" class="form-label"
+                  >Font Family</label
+                >
+                <select id="emailFontFamily" class="form-control">
+                  <option
+                    value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+                  >
+                    Segoe UI (Recommended)
+                  </option>
+                  <option value="Arial, sans-serif">Arial</option>
+                  <option
+                    value="'Helvetica Neue', Helvetica, Arial, sans-serif"
+                  >
+                    Helvetica
+                  </option>
+                  <option value="Georgia, serif">Georgia</option>
+                  <option value="'Times New Roman', serif">
+                    Times New Roman
+                  </option>
+                  <option value="'Courier New', monospace">Courier New</option>
+                </select>
+                <small class="form-help">Choose email-safe fonts</small>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="emailFontSize" class="form-label"
+                    >Font Size</label
+                  >
+                  <select id="emailFontSize" class="form-control">
+                    <option value="14px">14px</option>
+                    <option value="15px">15px</option>
+                    <option value="16px" selected>16px (Recommended)</option>
+                    <option value="17px">17px</option>
+                    <option value="18px">18px</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="emailLineHeight" class="form-label"
+                    >Line Height</label
+                  >
+                  <select id="emailLineHeight" class="form-control">
+                    <option value="1.4">1.4</option>
+                    <option value="1.5">1.5</option>
+                    <option value="1.6" selected>1.6 (Recommended)</option>
+                    <option value="1.7">1.7</option>
+                    <option value="1.8">1.8</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Color Controls -->
+              <div class="color-controls">
+                <div class="form-group">
+                  <label for="headerBgColor" class="form-label"
+                    >Header Background</label
+                  >
+                  <div class="color-input-group">
+                    <input
+                      type="color"
+                      id="headerBgColor"
+                      class="color-input"
+                      value="#007bff"
+                    />
+                    <input
+                      type="text"
+                      id="headerBgColorHex"
+                      class="color-hex"
+                      value="#007bff"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="headerTextColor" class="form-label"
+                    >Header Text</label
+                  >
+                  <div class="color-input-group">
+                    <input
+                      type="color"
+                      id="headerTextColor"
+                      class="color-input"
+                      value="#ffffff"
+                    />
+                    <input
+                      type="text"
+                      id="headerTextColorHex"
+                      class="color-hex"
+                      value="#ffffff"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contentBgColor" class="form-label"
+                    >Content Background</label
+                  >
+                  <div class="color-input-group">
+                    <input
+                      type="color"
+                      id="contentBgColor"
+                      class="color-input"
+                      value="#ffffff"
+                    />
+                    <input
+                      type="text"
+                      id="contentBgColorHex"
+                      class="color-hex"
+                      value="#ffffff"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contentTextColor" class="form-label"
+                    >Content Text</label
+                  >
+                  <div class="color-input-group">
+                    <input
+                      type="color"
+                      id="contentTextColor"
+                      class="color-input"
+                      value="#212529"
+                    />
+                    <input
+                      type="text"
+                      id="contentTextColorHex"
+                      class="color-hex"
+                      value="#212529"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="linkColor" class="form-label"
+                    >Links & Buttons</label
+                  >
+                  <div class="color-input-group">
+                    <input
+                      type="color"
+                      id="linkColor"
+                      class="color-input"
+                      value="#007bff"
+                    />
+                    <input
+                      type="text"
+                      id="linkColorHex"
+                      class="color-hex"
+                      value="#007bff"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="footerBgColor" class="form-label"
+                    >Footer Background</label
+                  >
+                  <div class="color-input-group">
+                    <input
+                      type="color"
+                      id="footerBgColor"
+                      class="color-input"
+                      value="#6c757d"
+                    />
+                    <input
+                      type="text"
+                      id="footerBgColorHex"
+                      class="color-hex"
+                      value="#6c757d"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Preview Area -->
+          <main class="editor-main">
+            <div class="preview-container">
+              <div class="preview-header">
+                <h3>Live Preview</h3>
+                <div class="preview-info">
+                  <span class="preview-width">650px width</span>
+                  <span class="preview-type">Email-optimized</span>
+                </div>
+              </div>
+
+              <div class="preview-wrapper" id="previewWrapper">
+                <div class="email-preview" id="emailPreview">
+                  <!-- Email preview will be rendered here -->
+                </div>
+              </div>
+
+              <div class="preview-controls">
+                <button class="btn btn-secondary btn-sm" id="resetEmailBtn">
+                  🔄 Reset
+                </button>
+                <button class="btn btn-secondary btn-sm" id="toggleViewBtn">
+                  📱 Toggle Mobile View
+                </button>
+                <button class="btn btn-info btn-sm" id="showPlainTextBtn">
+                  📄 Plain Text Version
+                </button>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </main>
+
+    <!-- Section Editor Modal -->
+    <div id="sectionEditorModal" class="modal" style="display: none">
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h3>Edit Section</h3>
+          <button class="modal-close" id="closeSectionModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="sectionEditorForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sectionType" class="form-label">Section Type</label>
+                <select id="sectionType" class="form-control">
+                  <option value="content">Content</option>
+                  <option value="hero">Hero</option>
+                  <option value="cta">Call to Action</option>
+                  <option value="features">Features List</option>
+                  <option value="announcement">Announcement</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sectionTitle" class="form-label"
+                  >Section Title</label
+                >
+                <input
+                  type="text"
+                  id="sectionTitle"
+                  class="form-control"
+                  placeholder="Section title"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="sectionContent" class="form-label">Content</label>
+              <textarea
+                id="sectionContent"
+                class="form-control"
+                rows="6"
+                placeholder="Section content..."
+              ></textarea>
+              <small class="form-help"
+                >Use line breaks for paragraphs. For features, use • or ✅ for
+                bullet points.</small
+              >
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sectionImageUrl" class="form-label"
+                  >Image URL (Optional)</label
+                >
+                <input
+                  type="url"
+                  id="sectionImageUrl"
+                  class="form-control"
+                  placeholder="https://example.com/image.jpg"
+                />
+              </div>
+              <div class="form-group">
+                <label for="sectionImageAlt" class="form-label"
+                  >Image Alt Text</label
+                >
+                <input
+                  type="text"
+                  id="sectionImageAlt"
+                  class="form-control"
+                  placeholder="Descriptive alt text"
+                />
+              </div>
+            </div>
+
+            <div class="cta-controls" id="ctaControls" style="display: none">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sectionButtonText" class="form-label"
+                    >Button Text</label
+                  >
+                  <input
+                    type="text"
+                    id="sectionButtonText"
+                    class="form-control"
+                    placeholder="Click Here"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="sectionButtonUrl" class="form-label"
+                    >Button URL</label
+                  >
+                  <input
+                    type="url"
+                    id="sectionButtonUrl"
+                    class="form-control"
+                    placeholder="https://example.com"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="special-controls"
+              id="specialControls"
+              style="display: none"
+            >
+              <div class="form-group">
+                <label for="sectionBadge" class="form-label"
+                  >Badge Text (Optional)</label
+                >
+                <input
+                  type="text"
+                  id="sectionBadge"
+                  class="form-control"
+                  placeholder="NEW, SALE, etc."
+                />
+              </div>
+            </div>
+
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="btn btn-danger"
+                id="deleteSectionBtn"
+                style="margin-right: auto"
+              >
+                🗑️ Delete Section
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancelSectionBtn"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Save Section
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Email Modal -->
+    <div id="saveEmailModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Save Email Template</h3>
+          <button class="modal-close" id="closeSaveEmailModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="saveEmailForm">
+            <div class="form-group">
+              <label for="emailName" class="form-label">Template Name</label>
+              <input
+                type="text"
+                id="emailName"
+                name="emailName"
+                class="form-control"
+                placeholder="Enter template name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="emailDescription" class="form-label"
+                >Description</label
+              >
+              <textarea
+                id="emailDescription"
+                name="emailDescription"
+                class="form-control"
+                rows="3"
+                placeholder="Optional description"
+              ></textarea>
+            </div>
+
+            <div
+              id="saveEmailErrors"
+              class="alert alert-error"
+              style="display: none"
+            ></div>
+
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancelSaveEmailBtn"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-success">
+                Save Template
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load Email Modal -->
+    <div id="loadEmailModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Load Email Template</h3>
+          <button class="modal-close" id="closeLoadEmailModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="savedEmailsList" class="saved-emails-list">
+            <!-- Saved emails will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plain Text Modal -->
+    <div id="plainTextModal" class="modal" style="display: none">
+      <div class="modal-content modal-large">
+        <div class="modal-header">
+          <h3>Plain Text Version</h3>
+          <button class="modal-close" id="closePlainTextModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <textarea
+            id="plainTextContent"
+            class="form-control"
+            rows="20"
+            readonly
+            style="font-family: 'Courier New', monospace; font-size: 14px"
+          ></textarea>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="copyPlainTextBtn"
+            >
+              📋 Copy to Clipboard
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="closePlainTextBtn"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/utils/storage.js"></script>
+    <script src="js/utils/validation.js"></script>
+    <script src="js/utils/navigation.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="templates/email-templates.js"></script>
+    <script src="js/marketing-editor.js"></script>
+
+    <!-- Initialize Email Editor -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Check authentication
+        if (!authManager.requireAuth()) {
+          return;
+        }
+
+        // Initialize navigation
+        navigationManager.init();
+
+        // Initialize email editor
+        emailEditor.init();
+      });
+    </script>
+  </body>
+</html>

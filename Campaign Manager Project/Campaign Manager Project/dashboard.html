@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign Manager - Dashboard</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <!-- Navigation will be inserted here by JavaScript -->
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+          <div class="welcome-card card">
+            <div class="welcome-header">
+              <div class="welcome-text">
+                <h1 id="welcomeMessage">Welcome back!</h1>
+                <p class="welcome-subtitle">
+                  Manage your advertising campaigns from this central dashboard
+                </p>
+              </div>
+              <div class="welcome-actions">
+                <button class="btn btn-primary" id="createCampaignBtn">
+                  🚀 New Campaign
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="stats-section">
+          <div class="stats-grid">
+            <div class="stat-card card">
+              <div class="stat-icon">🎨</div>
+              <div class="stat-content">
+                <h3 class="stat-number" id="bannersCount">0</h3>
+                <p class="stat-label">Banners Created</p>
+              </div>
+            </div>
+            <div class="stat-card card">
+              <div class="stat-icon">📧</div>
+              <div class="stat-content">
+                <h3 class="stat-number" id="emailsCount">0</h3>
+                <p class="stat-label">Email Templates</p>
+              </div>
+            </div>
+            <div class="stat-card card">
+              <div class="stat-icon">🌐</div>
+              <div class="stat-content">
+                <h3 class="stat-number" id="landingPagesCount">0</h3>
+                <p class="stat-label">Landing Pages</p>
+              </div>
+            </div>
+            <div class="stat-card card">
+              <div class="stat-icon">📊</div>
+              <div class="stat-content">
+                <h3 class="stat-number" id="campaignsCount">0</h3>
+                <p class="stat-label">Active Campaigns</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions-section">
+          <div class="section-header">
+            <h2>Quick Actions</h2>
+            <p>Jump right into creating your marketing materials</p>
+          </div>
+          <div class="actions-grid">
+            <a href="banner-editor.html" class="action-card card">
+              <div class="action-icon">🎨</div>
+              <div class="action-content">
+                <h3>Create Banner</h3>
+                <p>Design square and vertical banners with our editor</p>
+                <div class="action-meta">
+                  <span class="action-size">250x250 • 300x600</span>
+                </div>
+              </div>
+              <div class="action-arrow">→</div>
+            </a>
+
+            <a href="marketing-editor.html" class="action-card card">
+              <div class="action-icon">📧</div>
+              <div class="action-content">
+                <h3>Email Template</h3>
+                <p>Create responsive email campaigns with 650px layouts</p>
+                <div class="action-meta">
+                  <span class="action-size">3 Templates Available</span>
+                </div>
+              </div>
+              <div class="action-arrow">→</div>
+            </a>
+
+            <a href="landing-editor.html" class="action-card card">
+              <div class="action-icon">🌐</div>
+              <div class="action-content">
+                <h3>Landing Page</h3>
+                <p>Build conversion pages with lead capture forms</p>
+                <div class="action-meta">
+                  <span class="action-size">Responsive Design</span>
+                </div>
+              </div>
+              <div class="action-arrow">→</div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="recent-activity-section">
+          <div class="section-header">
+            <h2>Recent Activity</h2>
+            <button class="btn btn-secondary btn-sm" id="clearActivityBtn">
+              Clear All
+            </button>
+          </div>
+          <div class="activity-container card">
+            <div id="activityList" class="activity-list">
+              <div class="empty-state">
+                <div class="empty-icon">📝</div>
+                <h3>No recent activity</h3>
+                <p>Start creating campaigns to see your activity here</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Active Campaigns -->
+        <section class="campaigns-section">
+          <div class="section-header">
+            <h2>Your Campaigns</h2>
+            <button class="btn btn-primary btn-sm" id="newCampaignBtn">
+              + New Campaign
+            </button>
+          </div>
+          <div class="campaigns-container card">
+            <div id="campaignsList" class="campaigns-list">
+              <div class="empty-state">
+                <div class="empty-icon">🎯</div>
+                <h3>No campaigns yet</h3>
+                <p>Create your first campaign to get started</p>
+                <button class="btn btn-primary" id="createFirstCampaignBtn">
+                  Create Campaign
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Create Campaign Modal -->
+    <div id="createCampaignModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Create New Campaign</h3>
+          <button class="modal-close" id="closeCampaignModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="createCampaignForm" class="campaign-form">
+            <div class="form-group">
+              <label for="campaignName" class="form-label">Campaign Name</label>
+              <input
+                type="text"
+                id="campaignName"
+                name="campaignName"
+                class="form-control"
+                placeholder="Enter campaign name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="campaignDescription" class="form-label">
+                Description
+              </label>
+              <textarea
+                id="campaignDescription"
+                name="campaignDescription"
+                class="form-control"
+                rows="3"
+                placeholder="Describe your campaign goals and target audience"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="campaignCategory" class="form-label">Category</label>
+              <select
+                id="campaignCategory"
+                name="campaignCategory"
+                class="form-control"
+              >
+                <option value="">Select a category</option>
+                <option value="product-launch">Product Launch</option>
+                <option value="brand-awareness">Brand Awareness</option>
+                <option value="lead-generation">Lead Generation</option>
+                <option value="sales-promotion">Sales Promotion</option>
+                <option value="event-marketing">Event Marketing</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Campaign Components</label>
+              <div class="checkbox-group">
+                <label class="checkbox-item">
+                  <input
+                    type="checkbox"
+                    name="components"
+                    value="banners"
+                    checked
+                  />
+                  <span class="checkbox-label">🎨 Banners</span>
+                </label>
+                <label class="checkbox-item">
+                  <input type="checkbox" name="components" value="emails" />
+                  <span class="checkbox-label">📧 Email Templates</span>
+                </label>
+                <label class="checkbox-item">
+                  <input
+                    type="checkbox"
+                    name="components"
+                    value="landing-pages"
+                  />
+                  <span class="checkbox-label">🌐 Landing Pages</span>
+                </label>
+              </div>
+            </div>
+
+            <div
+              id="campaignErrors"
+              class="alert alert-error"
+              style="display: none"
+            ></div>
+
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancelCampaignBtn"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Create Campaign
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/utils/storage.js"></script>
+    <script src="js/utils/validation.js"></script>
+    <script src="js/utils/navigation.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+
+    <!-- Initialize Dashboard -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Check authentication
+        if (!authManager.requireAuth()) {
+          return;
+        }
+
+        // Initialize navigation
+        navigationManager.init();
+
+        // Initialize dashboard
+        dashboardManager.init();
+      });
+    </script>
+  </body>
+</html>

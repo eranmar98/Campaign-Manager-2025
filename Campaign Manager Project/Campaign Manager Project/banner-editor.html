@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign Manager - Banner Editor</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/banner-editor.css" />
+  </head>
+  <body>
+    <!-- Navigation will be inserted here by JavaScript -->
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Editor Header -->
+        <section class="editor-header">
+          <div class="header-content">
+            <h1>🎨 Banner Editor</h1>
+            <p>Create professional banners with live preview</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="loadBannerBtn">
+              📂 Load
+            </button>
+            <button class="btn btn-success" id="saveBannerBtn">💾 Save</button>
+            <button class="btn btn-primary" id="exportBannerBtn">
+              📥 Export
+            </button>
+          </div>
+        </section>
+
+        <!-- Banner Editor Layout -->
+        <div class="editor-layout">
+          <!-- Left Sidebar - Controls -->
+          <aside class="editor-sidebar">
+            <!-- Banner Type Selection -->
+            <div class="control-section">
+              <h3 class="section-title">Banner Type</h3>
+              <div class="banner-type-selector">
+                <button
+                  class="type-btn active"
+                  data-type="square"
+                  id="squareTypeBtn"
+                >
+                  <div class="type-preview square-preview"></div>
+                  <span>Square</span>
+                  <small>250×250px</small>
+                </button>
+                <button
+                  class="type-btn"
+                  data-type="vertical"
+                  id="verticalTypeBtn"
+                >
+                  <div class="type-preview vertical-preview"></div>
+                  <span>Vertical</span>
+                  <small>300×600px</small>
+                </button>
+              </div>
+            </div>
+
+            <!-- Template Selection -->
+            <div class="control-section">
+              <h3 class="section-title">Templates</h3>
+              <div class="template-grid" id="templateGrid">
+                <!-- Templates will be populated by JavaScript -->
+              </div>
+            </div>
+
+            <!-- Text Content -->
+            <div class="control-section">
+              <h3 class="section-title">Text Content</h3>
+              <div class="form-group">
+                <label for="bannerText" class="form-label">Banner Text</label>
+                <textarea
+                  id="bannerText"
+                  class="form-control"
+                  rows="3"
+                  placeholder="Enter your banner text..."
+                >
+Your Text Here</textarea
+                >
+                <small class="form-help"
+                  >Use line breaks for multi-line text</small
+                >
+              </div>
+            </div>
+
+            <!-- Typography Controls -->
+            <div class="control-section">
+              <h3 class="section-title">Typography</h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fontSize" class="form-label">Font Size</label>
+                  <div class="input-with-unit">
+                    <input
+                      type="range"
+                      id="fontSize"
+                      class="range-input"
+                      min="12"
+                      max="72"
+                      value="24"
+                    />
+                    <span class="unit-display" id="fontSizeDisplay">24px</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="fontFamily" class="form-label">Font Family</label>
+                  <select id="fontFamily" class="form-control">
+                    <option value="Arial, sans-serif">Arial</option>
+                    <option value="Georgia, serif">Georgia</option>
+                    <option value="'Times New Roman', serif">
+                      Times New Roman
+                    </option>
+                    <option value="'Courier New', monospace">
+                      Courier New
+                    </option>
+                    <option value="Verdana, sans-serif">Verdana</option>
+                    <option value="Helvetica, sans-serif">Helvetica</option>
+                    <option value="'Comic Sans MS', cursive">
+                      Comic Sans MS
+                    </option>
+                    <option value="Impact, sans-serif">Impact</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fontWeight" class="form-label">Font Weight</label>
+                  <select id="fontWeight" class="form-control">
+                    <option value="normal">Normal</option>
+                    <option value="bold">Bold</option>
+                    <option value="lighter">Light</option>
+                    <option value="bolder">Extra Bold</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="textAlign" class="form-label">Text Align</label>
+                  <select id="textAlign" class="form-control">
+                    <option value="left">Left</option>
+                    <option value="center">Center</option>
+                    <option value="right">Right</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="textColor" class="form-label">Text Color</label>
+                <div class="color-input-group">
+                  <input
+                    type="color"
+                    id="textColor"
+                    class="color-input"
+                    value="#ffffff"
+                  />
+                  <input
+                    type="text"
+                    id="textColorHex"
+                    class="color-hex"
+                    value="#ffffff"
+                    placeholder="#ffffff"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Background Controls -->
+            <div class="control-section">
+              <h3 class="section-title">Background</h3>
+
+              <div class="form-group">
+                <label class="form-label">Background Type</label>
+                <div class="radio-group">
+                  <label class="radio-item">
+                    <input
+                      type="radio"
+                      name="backgroundType"
+                      value="solid"
+                      checked
+                    />
+                    <span>Solid Color</span>
+                  </label>
+                  <label class="radio-item">
+                    <input
+                      type="radio"
+                      name="backgroundType"
+                      value="gradient"
+                    />
+                    <span>Gradient</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group" id="solidColorGroup">
+                <label for="backgroundColor" class="form-label"
+                  >Background Color</label
+                >
+                <div class="color-input-group">
+                  <input
+                    type="color"
+                    id="backgroundColor"
+                    class="color-input"
+                    value="#007bff"
+                  />
+                  <input
+                    type="text"
+                    id="backgroundColorHex"
+                    class="color-hex"
+                    value="#007bff"
+                    placeholder="#007bff"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group" id="gradientGroup" style="display: none">
+                <label class="form-label">Gradient Colors</label>
+                <div class="gradient-controls">
+                  <div class="color-input-group">
+                    <input
+                      type="color"
+                      id="gradientColor1"
+                      class="color-input"
+                      value="#007bff"
+                    />
+                    <input
+                      type="text"
+                      id="gradientColor1Hex"
+                      class="color-hex"
+                      value="#007bff"
+                      placeholder="#007bff"
+                    />
+                  </div>
+                  <div class="color-input-group">
+                    <input
+                      type="color"
+                      id="gradientColor2"
+                      class="color-input"
+                      value="#0056b3"
+                    />
+                    <input
+                      type="text"
+                      id="gradientColor2Hex"
+                      class="color-hex"
+                      value="#0056b3"
+                      placeholder="#0056b3"
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="gradientDirection" class="form-label"
+                    >Direction</label
+                  >
+                  <select id="gradientDirection" class="form-control">
+                    <option value="to right">Left to Right</option>
+                    <option value="to left">Right to Left</option>
+                    <option value="to bottom">Top to Bottom</option>
+                    <option value="to top">Bottom to Top</option>
+                    <option value="45deg">Diagonal ↗</option>
+                    <option value="135deg">Diagonal ↘</option>
+                    <option value="225deg">Diagonal ↙</option>
+                    <option value="315deg">Diagonal ↖</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Style Controls -->
+            <div class="control-section">
+              <h3 class="section-title">Style</h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="padding" class="form-label">Padding</label>
+                  <div class="input-with-unit">
+                    <input
+                      type="range"
+                      id="padding"
+                      class="range-input"
+                      min="0"
+                      max="50"
+                      value="20"
+                    />
+                    <span class="unit-display" id="paddingDisplay">20px</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="borderRadius" class="form-label"
+                    >Border Radius</label
+                  >
+                  <div class="input-with-unit">
+                    <input
+                      type="range"
+                      id="borderRadius"
+                      class="range-input"
+                      min="0"
+                      max="50"
+                      value="8"
+                    />
+                    <span class="unit-display" id="borderRadiusDisplay"
+                      >8px</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="borderStyle" class="form-label">Border</label>
+                <select id="borderStyle" class="form-control">
+                  <option value="none">No Border</option>
+                  <option value="1px solid #dee2e6">Light Border</option>
+                  <option value="2px solid #dee2e6">Medium Border</option>
+                  <option value="3px solid #212529">Heavy Border</option>
+                  <option value="2px dashed #6c757d">Dashed Border</option>
+                  <option value="2px dotted #6c757d">Dotted Border</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="boxShadow" class="form-label">Shadow</label>
+                <select id="boxShadow" class="form-control">
+                  <option value="none">No Shadow</option>
+                  <option value="0 2px 4px rgba(0, 0, 0, 0.1)">
+                    Light Shadow
+                  </option>
+                  <option value="0 4px 12px rgba(0, 0, 0, 0.15)">
+                    Medium Shadow
+                  </option>
+                  <option value="0 8px 24px rgba(0, 0, 0, 0.25)">
+                    Heavy Shadow
+                  </option>
+                  <option value="0 0 20px rgba(0, 123, 255, 0.5)">
+                    Blue Glow
+                  </option>
+                  <option value="0 0 20px rgba(40, 167, 69, 0.5)">
+                    Green Glow
+                  </option>
+                </select>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Preview Area -->
+          <main class="editor-main">
+            <div class="preview-container">
+              <div class="preview-header">
+                <h3>Live Preview</h3>
+                <div class="preview-info">
+                  <span id="bannerDimensions">250×250px</span>
+                  <span class="preview-scale"
+                    >Scale: <span id="scaleDisplay">100%</span></span
+                  >
+                </div>
+              </div>
+
+              <div class="preview-wrapper" id="previewWrapper">
+                <div class="banner-preview square-banner" id="bannerPreview">
+                  Your Text Here
+                </div>
+              </div>
+
+              <div class="preview-controls">
+                <button class="btn btn-secondary btn-sm" id="resetBannerBtn">
+                  🔄 Reset
+                </button>
+                <button class="btn btn-secondary btn-sm" id="zoomOutBtn">
+                  🔍- Zoom Out
+                </button>
+                <button class="btn btn-secondary btn-sm" id="zoomInBtn">
+                  🔍+ Zoom In
+                </button>
+                <button class="btn btn-secondary btn-sm" id="fitToViewBtn">
+                  📐 Fit to View
+                </button>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </main>
+
+    <!-- Save Banner Modal -->
+    <div id="saveBannerModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Save Banner</h3>
+          <button class="modal-close" id="closeSaveModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="saveBannerForm">
+            <div class="form-group">
+              <label for="bannerName" class="form-label">Banner Name</label>
+              <input
+                type="text"
+                id="bannerName"
+                name="bannerName"
+                class="form-control"
+                placeholder="Enter banner name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="bannerDescription" class="form-label"
+                >Description</label
+              >
+              <textarea
+                id="bannerDescription"
+                name="bannerDescription"
+                class="form-control"
+                rows="3"
+                placeholder="Optional description"
+              ></textarea>
+            </div>
+
+            <div
+              id="saveErrors"
+              class="alert alert-error"
+              style="display: none"
+            ></div>
+
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancelSaveBtn"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-success">Save Banner</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load Banner Modal -->
+    <div id="loadBannerModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Load Banner</h3>
+          <button class="modal-close" id="closeLoadModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="savedBannersList" class="saved-banners-list">
+            <!-- Saved banners will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/utils/storage.js"></script>
+    <script src="js/utils/validation.js"></script>
+    <script src="js/utils/navigation.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="templates/banner-templates.js"></script>
+    <script src="js/banner-editor.js"></script>
+
+    <!-- Initialize Banner Editor -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Check authentication
+        if (!authManager.requireAuth()) {
+          return;
+        }
+
+        // Initialize navigation
+        navigationManager.init();
+
+        // Initialize banner editor
+        bannerEditor.init();
+      });
+    </script>
+  </body>
+</html>

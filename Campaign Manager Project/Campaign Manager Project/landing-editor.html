@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campaign Manager - Landing Page Editor</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/landing-editor.css" />
+  </head>
+  <body>
+    <!-- Navigation will be inserted here by JavaScript -->
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Editor Header -->
+        <section class="editor-header">
+          <div class="header-content">
+            <h1>🚀 Landing Page Editor</h1>
+            <p>Create high-converting landing pages with lead capture forms</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="loadLandingBtn">
+              📂 Load
+            </button>
+            <button class="btn btn-success" id="saveLandingBtn">💾 Save</button>
+            <button class="btn btn-primary" id="exportLandingBtn">
+              📤 Export HTML
+            </button>
+            <button class="btn btn-info" id="previewLandingBtn">
+              👁️ Preview
+            </button>
+          </div>
+        </section>
+
+        <!-- Landing Page Editor Layout -->
+        <div class="editor-layout">
+          <!-- Left Sidebar - Controls -->
+          <aside class="editor-sidebar">
+            <!-- Template Selection -->
+            <div class="control-section">
+              <h3 class="section-title">Landing Page Templates</h3>
+              <div class="template-grid" id="landingTemplateGrid">
+                <!-- Templates will be populated by JavaScript -->
+              </div>
+            </div>
+
+            <!-- Navigation Section -->
+            <div class="control-section">
+              <h3 class="section-title">Navigation</h3>
+              <div class="form-group">
+                <label for="navLogo" class="form-label">Logo Text</label>
+                <input
+                  type="text"
+                  id="navLogo"
+                  class="form-control"
+                  placeholder="Your Logo"
+                  value="Your Logo"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Navigation Links</label>
+                <div class="nav-links-container" id="navLinksContainer">
+                  <!-- Dynamic nav links will be added here -->
+                </div>
+                <button class="btn btn-secondary btn-sm" id="addNavLinkBtn">
+                  ➕ Add Link
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Section -->
+            <div class="control-section">
+              <h3 class="section-title">Hero Section</h3>
+              <div class="form-group">
+                <label for="heroTitle" class="form-label">Main Title</label>
+                <input
+                  type="text"
+                  id="heroTitle"
+                  class="form-control"
+                  placeholder="Your amazing title"
+                  value="Transform Your Business Today"
+                />
+              </div>
+              <div class="form-group">
+                <label for="heroSubtitle" class="form-label">Subtitle</label>
+                <textarea
+                  id="heroSubtitle"
+                  class="form-control"
+                  rows="2"
+                  placeholder="Supporting subtitle text"
+                >
+Join thousands of satisfied customers who have revolutionized their workflow with our innovative solution.</textarea
+                >
+              </div>
+              <div class="form-group">
+                <label for="heroDescription" class="form-label"
+                  >Description</label
+                >
+                <textarea
+                  id="heroDescription"
+                  class="form-control"
+                  rows="3"
+                  placeholder="Detailed description"
+                >
+Get started in minutes with our easy-to-use platform. No credit card required for your free trial.</textarea
+                >
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="heroCtaText" class="form-label"
+                    >Primary CTA Text</label
+                  >
+                  <input
+                    type="text"
+                    id="heroCtaText"
+                    class="form-control"
+                    placeholder="Get Started"
+                    value="Get Started Free"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="heroCtaUrl" class="form-label"
+                    >Primary CTA URL</label
+                  >
+                  <input
+                    type="text"
+                    id="heroCtaUrl"
+                    class="form-control"
+                    placeholder="#signup"
+                    value="#signup"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="heroSecondaryCtaText" class="form-label"
+                    >Secondary CTA Text</label
+                  >
+                  <input
+                    type="text"
+                    id="heroSecondaryCtaText"
+                    class="form-control"
+                    placeholder="Learn More"
+                    value="Learn More"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="heroSecondaryCtaUrl" class="form-label"
+                    >Secondary CTA URL</label
+                  >
+                  <input
+                    type="text"
+                    id="heroSecondaryCtaUrl"
+                    class="form-control"
+                    placeholder="#features"
+                    value="#features"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="heroImageUrl" class="form-label"
+                  >Hero Image URL</label
+                >
+                <input
+                  type="url"
+                  id="heroImageUrl"
+                  class="form-control"
+                  placeholder="https://example.com/image.jpg"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Background Type</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input
+                      type="radio"
+                      name="heroBackgroundType"
+                      value="solid"
+                      checked
+                    />
+                    <span>Solid Color</span>
+                  </label>
+                  <label class="radio-option">
+                    <input
+                      type="radio"
+                      name="heroBackgroundType"
+                      value="gradient"
+                    />
+                    <span>Gradient</span>
+                  </label>
+                  <label class="radio-option">
+                    <input
+                      type="radio"
+                      name="heroBackgroundType"
+                      value="image"
+                    />
+                    <span>Image</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group" id="heroBackgroundValue">
+                <label for="heroBackgroundInput" class="form-label"
+                  >Background Value</label
+                >
+                <input
+                  type="text"
+                  id="heroBackgroundInput"
+                  class="form-control"
+                  placeholder="#f8f9fa"
+                  value="#f8f9fa"
+                />
+                <small class="form-help"
+                  >Enter color, gradient, or image URL</small
+                >
+              </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="control-section">
+              <h3 class="section-title">Features</h3>
+              <div class="features-container" id="featuresContainer">
+                <!-- Dynamic features will be added here -->
+              </div>
+              <button class="btn btn-secondary btn-sm" id="addFeatureBtn">
+                ➕ Add Feature
+              </button>
+            </div>
+
+            <!-- About Section -->
+            <div class="control-section">
+              <h3 class="section-title">About Section</h3>
+              <div class="form-group">
+                <label for="aboutTitle" class="form-label">Title</label>
+                <input
+                  type="text"
+                  id="aboutTitle"
+                  class="form-control"
+                  placeholder="About section title"
+                  value="Why Choose Our Solution?"
+                />
+              </div>
+              <div class="form-group">
+                <label for="aboutDescription" class="form-label"
+                  >Description</label
+                >
+                <textarea
+                  id="aboutDescription"
+                  class="form-control"
+                  rows="4"
+                  placeholder="About section description"
+                >
+We've helped thousands of businesses streamline their operations and increase productivity. Our platform is designed with your success in mind.</textarea
+                >
+              </div>
+              <div class="form-group">
+                <label for="aboutImageUrl" class="form-label">Image URL</label>
+                <input
+                  type="url"
+                  id="aboutImageUrl"
+                  class="form-control"
+                  placeholder="https://example.com/about.jpg"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Statistics</label>
+                <div class="stats-container" id="statsContainer">
+                  <!-- Dynamic stats will be added here -->
+                </div>
+                <button class="btn btn-secondary btn-sm" id="addStatBtn">
+                  ➕ Add Statistic
+                </button>
+              </div>
+            </div>
+
+            <!-- Testimonials Section -->
+            <div class="control-section">
+              <h3 class="section-title">Testimonials</h3>
+              <div class="testimonials-container" id="testimonialsContainer">
+                <!-- Dynamic testimonials will be added here -->
+              </div>
+              <button class="btn btn-secondary btn-sm" id="addTestimonialBtn">
+                ➕ Add Testimonial
+              </button>
+            </div>
+
+            <!-- Lead Form Configuration -->
+            <div class="control-section">
+              <h3 class="section-title">Lead Collection Form</h3>
+
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="leadFormEnabled" checked />
+                  <span>Enable Lead Form</span>
+                </label>
+              </div>
+
+              <div id="leadFormConfig">
+                <div class="form-group">
+                  <label for="leadFormTitle" class="form-label"
+                    >Form Title</label
+                  >
+                  <input
+                    type="text"
+                    id="leadFormTitle"
+                    class="form-control"
+                    placeholder="Form title"
+                    value="Start Your Free Trial"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="leadFormDescription" class="form-label"
+                    >Form Description</label
+                  >
+                  <input
+                    type="text"
+                    id="leadFormDescription"
+                    class="form-control"
+                    placeholder="Form description"
+                    value="Join over 10,000 users who trust our platform"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Form Position</label>
+                  <select id="leadFormPosition" class="form-control">
+                    <option value="hero">Hero Section</option>
+                    <option value="section" selected>Separate Section</option>
+                    <option value="footer">Footer</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Form Fields</label>
+                  <div class="form-fields-container" id="formFieldsContainer">
+                    <!-- Dynamic form fields will be added here -->
+                  </div>
+                  <button class="btn btn-secondary btn-sm" id="addFormFieldBtn">
+                    ➕ Add Field
+                  </button>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="leadFormSubmitText" class="form-label"
+                      >Submit Button Text</label
+                    >
+                    <input
+                      type="text"
+                      id="leadFormSubmitText"
+                      class="form-control"
+                      placeholder="Submit"
+                      value="Start Free Trial"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="leadFormSuccessMessage" class="form-label"
+                      >Success Message</label
+                    >
+                    <input
+                      type="text"
+                      id="leadFormSuccessMessage"
+                      class="form-control"
+                      placeholder="Thank you!"
+                      value="Thank you! We'll be in touch soon."
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="leadFormPrivacyText" class="form-label"
+                    >Privacy Text</label
+                  >
+                  <input
+                    type="text"
+                    id="leadFormPrivacyText"
+                    class="form-control"
+                    placeholder="Privacy notice"
+                    value="We respect your privacy. Unsubscribe at any time."
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer Section -->
+            <div class="control-section">
+              <h3 class="section-title">Footer</h3>
+              <div class="form-group">
+                <label for="footerCompany" class="form-label"
+                  >Company Name</label
+                >
+                <input
+                  type="text"
+                  id="footerCompany"
+                  class="form-control"
+                  placeholder="Your Company"
+                  value="Your Company"
+                />
+              </div>
+              <div class="form-group">
+                <label for="footerDescription" class="form-label"
+                  >Description</label
+                >
+                <input
+                  type="text"
+                  id="footerDescription"
+                  class="form-control"
+                  placeholder="Company description"
+                  value="Building the future of business automation."
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Footer Links</label>
+                <div class="footer-links-container" id="footerLinksContainer">
+                  <!-- Dynamic footer links will be added here -->
+                </div>
+                <button class="btn btn-secondary btn-sm" id="addFooterLinkBtn">
+                  ➕ Add Link
+                </button>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Social Links</label>
+                <div class="social-links-container" id="socialLinksContainer">
+                  <!-- Dynamic social links will be added here -->
+                </div>
+                <button class="btn btn-secondary btn-sm" id="addSocialLinkBtn">
+                  ➕ Add Social Link
+                </button>
+              </div>
+            </div>
+
+            <!-- Design Settings -->
+            <div class="control-section">
+              <h3 class="section-title">Design Settings</h3>
+
+              <div class="form-group">
+                <label for="primaryColor" class="form-label"
+                  >Primary Color</label
+                >
+                <div class="color-input-group">
+                  <input
+                    type="color"
+                    id="primaryColor"
+                    class="color-input"
+                    value="#007bff"
+                  />
+                  <input
+                    type="text"
+                    id="primaryColorHex"
+                    class="color-hex"
+                    value="#007bff"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="secondaryColor" class="form-label"
+                  >Secondary Color</label
+                >
+                <div class="color-input-group">
+                  <input
+                    type="color"
+                    id="secondaryColor"
+                    class="color-input"
+                    value="#6c757d"
+                  />
+                  <input
+                    type="text"
+                    id="secondaryColorHex"
+                    class="color-hex"
+                    value="#6c757d"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="textColor" class="form-label">Text Color</label>
+                <div class="color-input-group">
+                  <input
+                    type="color"
+                    id="textColor"
+                    class="color-input"
+                    value="#212529"
+                  />
+                  <input
+                    type="text"
+                    id="textColorHex"
+                    class="color-hex"
+                    value="#212529"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="headingColor" class="form-label"
+                  >Heading Color</label
+                >
+                <div class="color-input-group">
+                  <input
+                    type="color"
+                    id="headingColor"
+                    class="color-input"
+                    value="#343a40"
+                  />
+                  <input
+                    type="text"
+                    id="headingColorHex"
+                    class="color-hex"
+                    value="#343a40"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="fontFamily" class="form-label">Font Family</label>
+                <select id="fontFamily" class="form-control">
+                  <option
+                    value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+                  >
+                    Segoe UI
+                  </option>
+                  <option value="'Inter', sans-serif">Inter</option>
+                  <option value="'Lato', sans-serif">Lato</option>
+                  <option value="Arial, sans-serif">Arial</option>
+                  <option
+                    value="'Helvetica Neue', Helvetica, Arial, sans-serif"
+                  >
+                    Helvetica
+                  </option>
+                  <option value="Georgia, serif">Georgia</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="headingFontFamily" class="form-label"
+                  >Heading Font Family</label
+                >
+                <select id="headingFontFamily" class="form-control">
+                  <option
+                    value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+                  >
+                    Segoe UI
+                  </option>
+                  <option value="'Inter', sans-serif">Inter</option>
+                  <option value="'Playfair Display', serif">
+                    Playfair Display
+                  </option>
+                  <option value="'Lato', sans-serif">Lato</option>
+                  <option value="Arial, sans-serif">Arial</option>
+                  <option value="Georgia, serif">Georgia</option>
+                </select>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Preview Area -->
+          <main class="editor-main">
+            <div class="preview-container">
+              <div class="preview-header">
+                <h3>Live Preview</h3>
+                <div class="preview-info">
+                  <span class="preview-type">Responsive Landing Page</span>
+                  <span class="preview-device" id="previewDevice">Desktop</span>
+                </div>
+              </div>
+
+              <div class="preview-wrapper" id="previewWrapper">
+                <div class="landing-preview" id="landingPreview">
+                  <!-- Landing page preview will be rendered here -->
+                </div>
+              </div>
+
+              <div class="preview-controls">
+                <button class="btn btn-secondary btn-sm" id="resetLandingBtn">
+                  🔄 Reset
+                </button>
+                <button class="btn btn-secondary btn-sm" id="toggleDeviceBtn">
+                  📱 Mobile View
+                </button>
+                <button class="btn btn-info btn-sm" id="openFullPreviewBtn">
+                  🔍 Full Screen
+                </button>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </main>
+
+    <!-- Feature Editor Modal -->
+    <div id="featureEditorModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Edit Feature</h3>
+          <button class="modal-close" id="closeFeatureModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="featureEditorForm">
+            <div class="form-group">
+              <label for="featureIcon" class="form-label">Icon (Emoji)</label>
+              <input
+                type="text"
+                id="featureIcon"
+                class="form-control"
+                placeholder="⚡"
+              />
+            </div>
+            <div class="form-group">
+              <label for="featureTitle" class="form-label">Title</label>
+              <input
+                type="text"
+                id="featureTitle"
+                class="form-control"
+                placeholder="Feature title"
+              />
+            </div>
+            <div class="form-group">
+              <label for="featureDescription" class="form-label"
+                >Description</label
+              >
+              <textarea
+                id="featureDescription"
+                class="form-control"
+                rows="3"
+                placeholder="Feature description"
+              ></textarea>
+            </div>
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="btn btn-danger"
+                id="deleteFeatureBtn"
+              >
+                🗑️ Delete
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancelFeatureBtn"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Save Feature
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Field Editor Modal -->
+    <div id="formFieldEditorModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Edit Form Field</h3>
+          <button class="modal-close" id="closeFormFieldModal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="formFieldEditorForm">
+            <div class="form-group">
+              <label for="fieldType" class="form-label">Field Type</label>
+              <select id="fieldType" class="form-control">
+                <option value="text">Text</option>
+                <option value="email">Email</option>
+                <option value="tel">Phone</option>
+                <option value="select">Dropdown</option>
+                <option value="textarea">Text Area</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fieldName" class="form-label">Field Name</label>
+              <input
+                type="text"
+                id="fieldName"
+                class="form-control"
+                placeholder="fieldName"
+              />
+            </div>
+            <div class="form-group">
+              <label for="fieldLabel" class="form-label">Label</label>
+              <input
+                type="text"
+                id="fieldLabel"
+                class="form-control"
+                placeholder="Field Label"
+              />
+            </div>
+            <div class="form-group">
+              <label for="fieldPlaceholder" class="form-label"
+                >Placeholder</label
+              >
+              <input
+                type="text"
+                id="fieldPlaceholder"
+                class="form-control"
+                placeholder="Enter placeholder"
+              />
+            </div>
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="fieldRequired" />
+                <span>Required Field</span>
+              </label>
+            </div>
+            <div
+              class="form-group"
+              id="fieldOptionsGroup"
+              style="display: none"
+            >
+              <label class="form-label">Options (for dropdown)</label>
+              <div class="field-options-container" id="fieldOptionsContainer">
+                <!-- Dynamic options will be added here -->
+              </div>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                id="addFieldOptionBtn"
+              >
+                ➕ Add Option
+              </button>
+            </div>
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="btn btn-danger"
+                id="deleteFormFieldBtn"
+              >
+                🗑️ Delete
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancelFormFieldBtn"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary">Save Field</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Landing Page Modal -->
+    <div id="saveLandingModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Save Landing Page</h3>
+          <button class="modal-close" id="closeSaveLandingModal">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="saveLandingForm">
+            <div class="form-group">
+              <label for="landingName" class="form-label">Page Name</label>
+              <input
+                type="text"
+                id="landingName"
+                name="landingName"
+                class="form-control"
+                placeholder="Enter page name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="landingDescription" class="form-label"
+                >Description</label
+              >
+              <textarea
+                id="landingDescription"
+                name="landingDescription"
+                class="form-control"
+                rows="3"
+                placeholder="Optional description"
+              ></textarea>
+            </div>
+            <div
+              id="saveLandingErrors"
+              class="alert alert-error"
+              style="display: none"
+            ></div>
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancelSaveLandingBtn"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-success">
+                Save Landing Page
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load Landing Page Modal -->
+    <div id="loadLandingModal" class="modal" style="display: none">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Load Landing Page</h3>
+          <button class="modal-close" id="closeLoadLandingModal">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="savedLandingsList" class="saved-landings-list">
+            <!-- Saved landing pages will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/utils/storage.js"></script>
+    <script src="js/utils/validation.js"></script>
+    <script src="js/utils/navigation.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="templates/landing-templates.js"></script>
+    <script src="js/landing-editor.js"></script>
+
+    <!-- Initialize Landing Page Editor -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Check authentication
+        if (!authManager.requireAuth()) {
+          return;
+        }
+
+        // Initialize navigation
+        navigationManager.init();
+
+        // Initialize landing page editor
+        landingEditor.init();
+      });
+    </script>
+  </body>
+</html>
